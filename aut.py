@@ -6,21 +6,24 @@ con = sqlite3.connect('database.db')
 cursor = con.cursor() # получаем курсор
 
 def register_user():
-    name = input("Введите имя: ")
-    password = input("Введите пароль: ")
-    user = (name, password)
-    try:
-        cursor.execute("INSERT INTO Users (username, password) VALUES (?, ?)", user)
-        print(f"Пользователь с ником {name}. Успешно добавлен")
-        con.commit()
-    except sqlite3.IntegrityError:
-        print("Пользователь уже есть")
+    name = input("Введите имя: ").strip()
+    password = input("Введите пароль: ").strip()
+    if name == "" and password == "":
+        print("Пароль или имя не могут быть пустыми")
+    else:
+        user = (name, password)
+        try:
+            cursor.execute("INSERT INTO Users (username, password) VALUES (?, ?)", user)
+            print(f"Пользователь с ником {name}. Успешно добавлен")
+            con.commit()
+        except sqlite3.IntegrityError:
+            print("Пользователь уже есть")
 
 
 
 def login_user():
-    name = input("Введите имя: ")
-    password = input("Введите пароль: ")
+    name = input("Введите имя: ").strip()
+    password = input("Введите пароль: ").strip()
     user = (name, password)
     cursor.execute("""SELECT username, password, is_banned, ban_until, role, id, is_muted
                    FROM Users WHERE username = ? and password = ?""", user)
