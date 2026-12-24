@@ -17,11 +17,11 @@ def chat():
 
 def send_message(user_id):
     while True:
-        choice = input("Хотите написать сообщение?")
+        chat()
+        choice = input("Хотите написать сообщение? ")
         if choice == "да":
-            chat()
             message = input("Введите сообщение: ")
-            now = datetime.now()
+            now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
             if message != "":
                 cursor.execute("""INSERT INTO Messages (user_id, message, created_at) VALUES (?, ?, ?)""", (user_id, message, now))
                 con.commit()
@@ -43,8 +43,9 @@ def delete_message(user_id):
         print("Сообщение успешно удалено")
 
 def change_message(user_id):
+    chat()
     message_id = input("Введите айди сообщения: ")
-    cursor.execute("""SELECT id, user_id FROM Messages WHERE id = ? AND user_id = ?""", (message_id, user_id))
+    cursor.execute("""SELECT id, user_id, created_at FROM Messages WHERE id = ? AND user_id = ?""", (message_id, user_id))
     message = cursor.fetchone()
     if message == None:
         print("Сообщение не существует")

@@ -3,7 +3,7 @@ from datetime import datetime
 
 con = sqlite3.connect('database.db')
 
-cursor = con.cursor()
+cursor = con.cursor() # получаем курсор
 
 def register_user():
     name = input("Введите имя: ")
@@ -12,10 +12,10 @@ def register_user():
     try:
         cursor.execute("INSERT INTO Users (username, password) VALUES (?, ?)", user)
         print(f"Пользователь с ником {name}. Успешно добавлен")
+        con.commit()
     except sqlite3.IntegrityError:
         print("Пользователь уже есть")
 
-    con.commit()
 
 
 def login_user():
@@ -24,7 +24,7 @@ def login_user():
     user = (name, password)
     cursor.execute("""SELECT username, password, is_banned, ban_until, role, id, is_muted
                    FROM Users WHERE username = ? and password = ?""", user)
-    name = cursor.fetchone()
+    name = cursor.fetchone() #Метод fetchone() извлекает строку в виде кортежа значений и возвращает его
 
     if name:
         print(f"Пользователь найден {name[0]} с ролью {name[4]}")
@@ -46,7 +46,6 @@ def login_user():
                 return name[4], name[5]
         else:
             print(f"Доступ разрешен")
-            con.commit()
             return name[4], name[5]
     else:
         print("Неверное имя или неверный пароль")

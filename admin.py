@@ -24,7 +24,7 @@ def admin_menu(user_id):
             operation1 = int(input("Выберите пункт: "))
             if operation1 == 1:
                 chat.chat()
-                choice = input("Хотите написать сообщение ? ")
+                choice = input("Хотите написать сообщение ?")
                 if choice == "да":
                     chat.send_message(user_id)
                 else:
